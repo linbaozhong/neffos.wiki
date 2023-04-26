@@ -4,7 +4,7 @@ Neffos 有一个完全不同的、更有效的广播方式，相比之下，替�
 
 ##消息广播
 
-当我们想**广播一个传入的消息时，除了发送此消息的客户端，**通过一个事件，我们使用下面的片段：
+当我们想**广播一个传入的消息时，除了发送此消息的客户端**，通过一个事件，我们使用下面的片段：
 
 
 ```go
@@ -50,7 +50,7 @@ websocketServer.Broadcast(nil, neffos.Message{
 })
 ```
 
-Let's see how we can broadcast a message to a **specific connection**. To send a message to a specific connection you need to know its ID and set it to the `Message.To` field, let's assume that ID is `"X-User-1"`.
+让我们看看如何向一个**特定的连接**广播消息。要向一个特定的连接发送消息，你需要知道它的ID，并把它设置到`Message.To`字段，让我们假设这个ID是`"X-User-1"`。
 
 ```go
 // [websocketServer := neffos.New...]
@@ -63,26 +63,22 @@ websocketServer.Broadcast(nil, neffos.Message{
 })
 ```
 
-> The first parameter sets whether a message should be broadcasted to all **except this**, i.e `neffos.Exclude("connectionID")` or a `Conn instance`. So, if it's nil it broadcasts to all connected connections based on their connected Namespace and Room (if any).
+> 第一个参数设置消息是否应该广播给所有**除外**的人，即`neffos.Exclude("connectionID")`或一个`Conn实例`。因此，如果它是nil，它将根据其连接的命名空间和房间（如果有的话）向所有连接的连接广播。
 
-Another way to send a message to a particular client when you have access to the connection is by its `Conn#Emit` or `Conn#Write`.
+当你可以访问连接时，另一种方法是通过其`Conn#Emit`或`Conn#Write`向特定的客户端发送消息。
 
-There is a `Server.SyncBroadcaster` option field. If set to true, changes the default behavior and synchronizes `Server.Broadcast` calls when `Server.StackExchange` is nil (or `Server.UseStackExchange` is not used). When [[StackExchange|scale-out]] is used then this field is ignored, published messages are correctly handled by Redis or Nats.
+有一个`Server.SyncBroadcaster`选项字段。如果设置为true，将改变默认行为，当`Server.StackExchange`为nil（或`Server.UseStackExchange`未被使用）时，将同步`Server.Broadcast`调用。当[[StackExchange|scale-out]]被使用时，这个字段被忽略，发布的消息由Redis或Nats正确处理。
 
-## Perform connection actions outside of events
+## 在events之外执行连接动作
 
-Except `Server#Broadcast` you can use the `Server#Do` method, **which blocks new connections**, to execute actions on connections from the server side.
+除了 "Server#Broadcast"，你可以使用 "Server#Do "方法，**阻断新的连接**，从服务器端对连接执行操作。
 
 ```go
-// Do loops through all connected connections and fires the "fn", with this method
-// callers can do whatever they want on a connection outside of a event's callback,
-// but make sure that these operations are not taking long time to complete
-// because it delays the new incoming connections.
-// If "async" is true then this method does not block the flow of the program.
+//循环所有连接并触发 "fn"，通过这个方法，调用者可以在事件回调之外的连接上做任何他们想做的事情，但要确保这些操作不需要很长时间来完成，因为它延迟了新进入的连接。如果 "async "为真，那么这个方法就不会阻塞程序的流程。
 Do(fn func(*Conn), async bool)
 ```
 
-For example to force-disconnect all clients from a namespace outside of an event callback you can use the following code:
+例如，要强制断开事件回调之外的命名空间的所有客户端，你可以使用以下代码：
 
 ```go
 // [websocketServer := neffos.New...]
@@ -95,9 +91,9 @@ log.Printf("%d clients are forcely disconnected from 'default' namespace by the 
     websocketServer.GetTotalConnections())
 ```
 
-> `Server#GetTotalConnections` method returns the total number of active client connections.
+> `Server#GetTotalConnections` 方法返回活动的客户连接总数。
 
-Or to force-close the connections entirely:
+或者完全强制关闭连接：
 
 ```go
 // [websocketServer := neffos.New...]
@@ -108,5 +104,3 @@ websocketServer.Do(func(c *neffos.Conn){
 
 log.Println("all clients are terminated by the server.")
 ```
-
-
