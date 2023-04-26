@@ -5,7 +5,7 @@
 1. 从<https://nats-io.github.io/docs/nats_server/installation.html>下载并运行Nats。
 2. 在Go的导入语句中添加`github.com/kataras/neffos/stackexchange/nats`并使用它。
 
-##使用
+## 使用
 
 第一个也是唯一需要的输入参数是nats服务器的URL连接字符串。服务器地址用逗号`,`分开。如果它是空的，则默认为 "nats:/127.0.0.1:4222"。
 
