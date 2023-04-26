@@ -32,12 +32,12 @@ server.UseStackExchange(exc)
 
 | Name   |      Description      |  Default |
 |----------|:-------------|------:|
-| Network |  Protocol to use | "tcp" |
-| Addr | Network address of a single redis instance |  "127.0.0.1:6379" |
-| Clusters | A list of network addresses for redis clusters | nil |
-| Password | A password to connect | empty |
-| DialTimeout | Max time to connect | 0 |
-| MaxActive | Keep open at least the given number of connections to the redis instance | 10 |
+| Network |  使用的协议 | "tcp" |
+| Addr | 单个redis实例的网络地址 |  "127.0.0.1:6379" |
+| Clusters | Redis集群的网络地址列表 | nil |
+| Password | 一个用于连接的密码 | empty |
+| DialTimeout | 连接的最大时间 | 0 |
+| MaxActive | 保持开放至少给定数量的连接到redis实例。 | 10 |
 
 ## Redis集群
 
