@@ -2,7 +2,7 @@ Neffos提供了一个全面的API来工作。服务器和客户端之间的API�
 
 下面是你将使用的流程的一个快速概要：
 
-[[_assets/ascii_outline.png|_assets/ascii_outline.txt]]
+[[ascii_outline.txt|ascii_outline.txt]]
 
 所有的功能在服务器和客户端连接之间始终是同步的，每一方都会得到突变的通知。
 
